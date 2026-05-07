@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Lahore Media Council • Home</title>
+  <!-- Tailwind + Remix Icons + Google Fonts via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+  <style>
+    /* custom base & utilities */
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #ffffff;
+      color: #1f2937;
+      margin: 0;
+      -webkit-overflow-scrolling: touch;
+    }
+    h1, h2, h3, .font-serif {
+      font-family: 'Playfair Display', serif;
+    }
+    .gold-text {
+      color: #c9a84c;
+    }
+    .gold-bg {
+      background-color: #c9a84c;
+    }
+    .navy-bg {
+      background-color: #1a2744;
+    }
+    .navy-text {
+      color: #1a2744;
+    }
+    /* smooth transitions */
+    .transition-smooth {
+      transition: all 0.3s ease;
+    }
+    /* mobile tap highlight */
+    .tap-highlight {
+      -webkit-tap-highlight-color: rgba(201, 168, 76, 0.2);
+    }
+    /* pulse whatsapp */
+    @keyframes pulse-gold {
+      0% { box-shadow: 0 0 0 0 rgba(201, 168, 76, 0.6); }
+      70% { box-shadow: 0 0 0 10px rgba(201, 168, 76, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(201, 168, 76, 0); }
+    }
+    .pulse-whatsapp {
+      animation: pulse-gold 2s infinite;
+    }
+    /* marquee */
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-content {
+      display: flex;
+      animation: marquee 25s linear infinite;
+      width: max-content;
+    }
+    @media (max-width: 639px) {
+      .marquee-content {
+        animation: marquee 30s linear infinite;
+      }
+    }
+    /* slider fade */
+    .slide-fade {
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    /* active nav link */
+    .nav-active {
+      color: #c9a84c !important;
+      border-bottom: 2px solid #c9a84c;
+    }
+    /* card hover lift */
+    .hover-lift {
+      transition: transform 0.25s ease, box-shadow 0.3s ease;
+    }
+    .hover-lift:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.02);
+    }
+    /* mobile menu animation */
+    .mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease-in-out;
+    }
+    .mobile-menu.open {
+      max-height: 350px;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+<!-- ========== HEADER (shared) ========== -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur shadow-sm border-b border-gray-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 md:h-20">
+    <!-- logo + name -->
+    <a href="home.html" class="flex items-center gap-2 md:gap-3 flex-shrink-0">
+      <img src="logo.png" alt="LMC Logo" class="h-10 w-10 md:h-12 md:w-12 object-contain" loading="lazy"/>
+      <span class="font-serif font-bold text-lg md:text-2xl navy-text tracking-tight">LAHORE MEDIA COUNCIL</span>
+    </a>
+    <!-- desktop nav -->
+    <nav class="hidden md:flex items-center space-x-6 lg:space-x-8 text-sm lg:text-base font-medium">
+      <a href="home.html" class="nav-active text-gray-700 hover:text-[#c9a84c] transition">Home</a>
+      <a href="about.html" class="text-gray-700 hover:text-[#c9a84c] transition">About Us</a>
+      <a href="contact.html" class="text-gray-700 hover:text-[#c9a84c] transition">Contact</a>
+      <a href="membership.html" class="text-gray-700 hover:text-[#c9a84c] transition">Membership</a>
+    </nav>
+    <!-- whatsapp + hamburger -->
+    <div class="flex items-center gap-3">
+      <a href="https://wa.me/923004293732" target="_blank" class="pulse-whatsapp hidden sm:flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-3 py-2 rounded-full text-sm font-semibold shadow-md transition tap-highlight">
+        <i class="ri-whatsapp-line text-xl"></i> <span class="hidden lg:inline">WhatsApp</span>
+      </a>
+      <a href="https://wa.me/923004293732" target="_blank" class="sm:hidden flex items-center justify-center w-11 h-11 bg-green-500 rounded-full text-white shadow-md pulse-whatsapp tap-highlight">
+        <i class="ri-whatsapp-line text-2xl"></i>
+      </a>
+      <button id="menu-toggle" class="md:hidden text-3xl navy-text p-2 focus:outline-none tap-highlight" aria-label="Menu">
+        <i class="ri-menu-line" id="menu-icon"></i>
+      </button>
+    </div>
+  </div>
+  <!-- mobile dropdown -->
+  <div id="mobile-menu" class="mobile-menu md:hidden bg-white border-t border-gray-100">
+    <div class="flex flex-col px-5 py-3 space-y-3 text-lg font-medium">
+      <a href="home.html" class="nav-active py-2">Home</a>
+      <a href="about.html" class="py-2 text-gray-700">About Us</a>
+      <a href="contact.html" class="py-2 text-gray-700">Contact</a>
+      <a href="membership.html" class="py-2 text-gray-700">Membership</a>
+    </div>
+  </div>
+</header>
+
+<!-- ========== HOME PAGE CONTENT ========== -->
+<main id="home-page">
+  <!-- HERO -->
+  <section class="relative min-h-[100vh] flex items-center justify-center bg-cover bg-center" style="background-image: url('hero.jpg');">
+    <div class="absolute inset-0 bg-[#1a2744]/70"></div>
+    <div class="relative z-10 text-center px-4 max-w-4xl mx-auto animate-fadeInUp">
+      <h1 class="font-serif font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white leading-tight" style="font-size: clamp(1.8rem, 5vw, 4rem);">
+        LAHORE MEDIA COUNCIL
+      </h1>
+      <p class="text-lg md:text-2xl text-gray-200 mt-4 md:mt-6" style="font-size: clamp(1rem, 2.5vw, 1.5rem);">
+        Voice of Journalism in Lahore
+      </p>
+      <a href="membership.html" class="mt-8 inline-block w-full sm:w-auto bg-[#c9a84c] hover:bg-[#b6903a] text-white font-bold py-3 px-8 rounded-full text-lg transition shadow-xl tap-highlight">
+        Join Now
+      </a>
+    </div>
+  </section>
+
+ <!-- MULTIMEDIA STORIES -->
+<section class="py-16 md:py-20 px-4 max-w-7xl mx-auto">
+    <!-- mobile swiper container -->
+    <div id="stories-swiper" class="relative md:hidden mt-6">
+      <div class="overflow-hidden rounded-2xl" id="stories-track">
+        <div class="flex transition-transform duration-500" id="stories-slides">
+          <div class="w-full flex-shrink-0 bg-white shadow-lg rounded-2xl"><img src="story1.jpg" class="w-full h-56 object-cover"><div class="p-4"><h3 class="font-bold">Investigative Edge</h3></div></div>
+          <div class="w-full flex-shrink-0 bg-white shadow-lg rounded-2xl"><img src="story2.jpg" class="w-full h-56 object-cover"><div class="p-4"><h3 class="font-bold">Digital Media Rise</h3></div></div>
+          <div class="w-full flex-shrink-0 bg-white shadow-lg rounded-2xl"><img src="story3.jpg" class="w-full h-56 object-cover"><div class="p-4"><h3 class="font-bold">Community Voices</h3></div></div>
+        </div>
+      </div>
+      <div class="flex justify-center gap-2 mt-4" id="stories-dots"></div>
+    </div>
+  </section>
+
+  <!-- PRESIDENT SECTION -->
+<section class="bg-gray-50 py-14">
+  <div class="max-w-5xl mx-auto px-4">
+    <div class="w-full overflow-hidden rounded-xl shadow-2xl aspect-[16/9] md:aspect-[21/9]">
+      <img src="president.jpg" alt="President" class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700" loading="lazy">
+    </div>
+    <div class="text-center mt-8">
+      <h3 class="font-serif text-3xl md:text-4xl font-bold navy-text">Sheikh Muhammad Latif Shahid</h3>
+      <p class="text-lg gold-text font-medium mt-1">President, Lahore Media Council</p>
+      <p class="italic text-gray-600 mt-4 max-w-2xl mx-auto text-lg md:text-xl">"Committed to ethical journalism and the true representation of Lahore's voice."</p>
+    </div>
+  </div>
+</section>
+
+  <!-- MEET THE TEAM -->
+  <section class="py-16 max-w-7xl mx-auto px-4">
+    <h2 class="text-3xl md:text-4xl font-serif font-bold text-center navy-text mb-10">Meet The Team</h2>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-6" id="team-desktop">
+      <!-- 6 cards populated via js for animation -->
+    </div>
+    <div id="team-swiper" class="relative md:hidden mt-4">
+      <div class="overflow-hidden rounded-2xl" id="team-track"><div class="flex transition-transform duration-500" id="team-slides"></div></div>
+      <div class="flex justify-center gap-2 mt-4" id="team-dots"></div>
+    </div>
+  </section>
+
+  <!-- NEWS ALL OVER LAHORE -->
+<section class="py-14 bg-gray-50">
+  <h2 class="text-3xl md:text-4xl font-serif font-bold text-center navy-text mb-8">News All Over Lahore</h2>
+  <div class="w-full px-0">
+    <img src="lahore1.jpg" alt="News All Over Lahore" class="w-full h-[200px] object-cover" loading="lazy">
+  </div>
+  </section>
+
+  <!-- GOALS & ACHIEVEMENTS MARQUEE -->
+  <section class="py-14 max-w-7xl mx-auto px-4 overflow-hidden">
+    <h2 class="text-3xl md:text-4xl font-serif font-bold text-center navy-text mb-8">Our Goals & Achievements</h2>
+    <div class="relative w-full overflow-hidden">
+      <div class="marquee-content flex gap-4" id="marquee-container">
+        <!-- images injected via js -->
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="navy-bg text-white py-12 px-4">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+    <div class="flex flex-col items-center md:items-start">
+      <div class="flex items-center gap-2 mb-3">
+        <img src="logo.png" alt="logo" class="h-10 w-10" loading="lazy">
+        <span class="font-serif font-bold text-xl">LAHORE MEDIA COUNCIL</span>
+      </div>
+      <p class="text-gray-300 text-sm">Defending press freedom and journalistic excellence since 1999.</p>
+    </div>
+    <div>
+      <h4 class="font-semibold text-lg mb-3 gold-text">Quick Links</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="home.html" class="hover:text-[#c9a84c]">Home</a></li>
+        <li><a href="about.html" class="hover:text-[#c9a84c]">About Us</a></li>
+        <li><a href="contact.html" class="hover:text-[#c9a84c]">Contact</a></li>
+        <li><a href="membership.html" class="hover:text-[#c9a84c]">Membership</a></li>
+      </ul>
+    </div>
+    <div class="flex flex-col items-center md:items-start">
+      <h4 class="font-semibold text-lg mb-3 gold-text">Connect</h4>
+      <div class="flex space-x-4 text-2xl mb-4">
+        <a href="#" class="hover:text-[#c9a84c]"><i class="ri-facebook-fill"></i></a>
+        <a href="#" class="hover:text-[#c9a84c]"><i class="ri-instagram-line"></i></a>
+        <a href="https://wa.me/923004293732" class="hover:text-[#c9a84c]"><i class="ri-whatsapp-line"></i></a>
+        <a href="#" class="hover:text-[#c9a84c]"><i class="ri-youtube-fill"></i></a>
+      </div>
+      <p class="text-xs text-gray-400">© 2024 Lahore Media Council. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function() {
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+    if(menuToggle && mobileMenu) {
+      menuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('open');
+        if(mobileMenu.classList.contains('open')) {
+          menuIcon.className = 'ri-close-line';
+        } else {
+          menuIcon.className = 'ri-menu-line';
+        }
+      });
+    }
+
+    // ------- TEAM DATA ----------
+    const teamMembers = [
+      { name: "Ahmed Raza", role: "Senior Editor", img: "team1.jpg" },
+      { name: "Fatima Khan", role: "Investigative Head", img: "team2.jpg" },
+      { name: "Usman Tariq", role: "Digital Lead", img: "team3.jpg" },
+      { name: "Ayesha Malik", role: "Content Director", img: "team4.jpg" },
+      { name: "Bilal Hassan", role: "Photojournalist", img: "team5.jpg" },
+      { name: "Sara Chaudhry", role: "Membership Coordinator", img: "team6.jpg" }
+    ];
+
+    function renderTeamDesktop() {
+      const container = document.getElementById('team-desktop');
+      if(!container) return;
+      container.innerHTML = teamMembers.map((m,i) => 
+        `<div class="bg-white rounded-xl shadow-md p-4 text-center hover-lift tap-highlight team-card" style="animation: fadeInUp 0.5s ${i*0.15}s both;">
+          <img src="${m.img}" alt="${m.name}" class="w-full h-48 object-cover rounded-lg border-2 border-[#c9a84c] mb-3" loading="lazy">
+          <h4 class="font-bold text-lg navy-text">${m.name}</h4>
+          <p class="text-sm text-gray-500">${m.role}</p>
+        </div>`
+      ).join('');
+    }
+    renderTeamDesktop();
+
+    // Mobile team swiper
+    function initSwiper(slideContainerId, trackId, dotsId, items, cardBuilder) {
+      const slidesContainer = document.getElementById(slideContainerId);
+      const track = document.getElementById(trackId);
+      const dotsContainer = document.getElementById(dotsId);
+      if(!slidesContainer || !track || !dotsContainer) return;
+      track.innerHTML = items.map((item, idx) => `<div class="w-full flex-shrink-0">${cardBuilder(item, idx)}</div>`).join('');
+      let current = 0;
+      const total = items.length;
+      function updateSlide(index) {
+        track.style.transform = `translateX(-${index * 100}%)`;
+        Array.from(dotsContainer.children).forEach((d, i) => d.classList.toggle('bg-[#c9a84c]', i === index));
+      }
+      dotsContainer.innerHTML = items.map((_, i) => `<span class="w-3 h-3 rounded-full bg-gray-300 inline-block cursor-pointer"></span>`).join('');
+      updateSlide(0);
+      let startX = 0;
+      track.parentElement.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; });
+      track.parentElement.addEventListener('touchend', (e) => {
+        let diff = startX - e.changedTouches[0].clientX;
+        if (diff > 40 && current < total-1) current++;
+        else if (diff < -40 && current > 0) current--;
+        updateSlide(current);
+      });
+      dotsContainer.addEventListener('click', (e) => {
+        if(e.target.tagName === 'SPAN') {
+          current = Array.from(dotsContainer.children).indexOf(e.target);
+          updateSlide(current);
+        }
+      });
+      setInterval(() => { current = (current+1)%total; updateSlide(current); }, 3000);
+    }
+
+    // Stories swiper
+    const storyItems = [
+      { img:"story1.jpg", title:"Investigative Edge" },
+      { img:"story2.jpg", title:"Digital Media Rise" },
+      { img:"story3.jpg", title:"Community Voices" }
+    ];
+    initSwiper('stories-slides', 'stories-track', 'stories-dots', storyItems, (item) => 
+      `<div class="bg-white rounded-2xl shadow"><img src="${item.img}" class="w-full h-56 object-cover"><div class="p-4 font-bold">${item.title}</div></div>`
+    );
+
+    // Team swiper
+    initSwiper('team-slides', 'team-track', 'team-dots', teamMembers, (m) => 
+      `<div class="bg-white rounded-xl p-4 text-center"><img src="${m.img}" class="w-full h-48 object-cover rounded border-2 border-[#c9a84c] mb-2"><h4 class="font-bold">${m.name}</h4><p class="text-sm">${m.role}</p></div>`
+    );
+
+    // News swiper (lahore1,2,3)
+    const newsImages = ["lahore1.jpg","lahore2.jpg","lahore3.jpg"];
+    initSwiper('news-slides', 'news-track', 'news-dots', newsImages, (img) => 
+      `<img src="${img}" class="w-full h-52 object-cover rounded-xl">`
+    );
+
+    // Marquee achievements
+    const marqueeContainer = document.getElementById('marquee-container');
+    if(marqueeContainer) {
+      let html = '';
+      for(let i=1; i<=10; i++) {
+        html += `<img src="achievement${i}.jpg" alt="achievement" class="h-28 md:h-36 w-auto rounded-lg border-2 border-[#c9a84c] object-cover" loading="lazy" style="min-width:160px;">`;
+      }
+      marqueeContainer.innerHTML = html + html; // duplicate for seamless
+    }
+
+    // fade-in animation on scroll (basic intersection)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) entry.target.classList.add('opacity-100');
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.hover-lift, .team-card').forEach(el => observer.observe(el));
+  })();
+</script>
+<style>
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fadeInUp { animation: fadeInUp 0.9s ease-out; }
+  .team-card { opacity: 0; }
+</style>
+</body>
+</html>
